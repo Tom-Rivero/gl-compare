@@ -329,6 +329,7 @@ function route() {
   if (page !== "settingsPage") lastTab = location.hash in TABS ? location.hash : "";
   $("tabbar").hidden = page === "settingsPage";
   $("tabbar").querySelectorAll("a").forEach(a => a.toggleAttribute("aria-current", a.dataset.page === page));
+  if (page !== "settingsPage") $("tabbar").style.setProperty("--tab-index", Object.values(TABS).indexOf(page));
   fitTabbar();
   if (page === "warmupPage") warmup.render();
   if (page === "refereePage") referee.render();
@@ -362,6 +363,25 @@ $("tabbar").addEventListener("click", e => {
   e.preventDefault();
   goTo(new URL(a.href).hash);
 });
+// Swipe horizontal sur mobile : onglet suivant (vers la gauche) ou précédent (vers la droite).
+// Ignoré dans les zones qui défilent horizontalement, le champ en cours d'édition (déplacement du curseur),
+// les fenêtres, et hors des onglets.
+let swipe = null;
+document.addEventListener("touchstart", e => {
+  const t = e.touches[0];
+  swipe = e.touches.length === 1 && !$("tabbar").hidden && e.target !== document.activeElement && !e.target.closest(".scroll, .summary-line, dialog")
+    ? { x: t.clientX, y: t.clientY } : null;
+}, { passive: true });
+document.addEventListener("touchend", e => {
+  if (!swipe) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+  const hashes = Object.keys(TABS);
+  const next = hashes.indexOf(lastTab) + (dx < 0 ? 1 : -1);
+  if (next >= 0 && next < hashes.length) goTo(hashes[next]);
+}, { passive: true });
 const closeSettings = () => {
   if (openedInApp) return history.back();
   goTo(lastTab);
