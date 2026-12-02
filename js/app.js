@@ -8,6 +8,7 @@ import { t, setLang, translatePage } from "./i18n.js";
 import { setTheme } from "./theme.js";
 import { initAlerts } from "./alerts-native.js";
 import { initInstall } from "./install.js";
+import { comparisonDone } from "./review-native.js";
 
 // Pas de zoom : Safari iOS ignore user-scalable=no et touch-action pour le pincement,
 // on bloque donc ses gestes, et Ctrl + molette / pavé tactile sur ordinateur
@@ -309,6 +310,10 @@ $("profiles").addEventListener("input", e => {
   state.profiles[+e.target.closest(".profile").dataset.i][f] = e.target.value;
   renderResults();
   save();
+});
+// Champ validé (clavier fermé) avec un classement affiché : moment choisi pour la demande d'avis
+$("profiles").addEventListener("change", () => {
+  if (!$("ranking").hidden) comparisonDone();
 });
 $("profiles").addEventListener("click", e => {
   if (!e.target.closest("[data-remove]")) return;
