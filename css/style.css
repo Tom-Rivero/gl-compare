@@ -195,6 +195,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--bg);
   font-weight: 500;
   font-size: .95rem;
+  text-decoration: none;
   transition: transform .15s, opacity .15s;
 }
 .add:active { transform: scale(.98); opacity: .9; }

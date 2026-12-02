@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-title" content="Meet Day">
 <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=e394ffead5">
+<link rel="stylesheet" href="css/style.css?v=d919c10365">
 </head>
 <body>
 <main id="home">
@@ -114,8 +114,8 @@
     </label>
   </section>
   <section class="card" id="installCard" hidden>
-    <h2 data-i18n="in.card"></h2>
-    <p class="hint" data-i18n="in.cardHint"></p>
+    <h2 id="installCardTitle" data-i18n="in.card"></h2>
+    <p class="hint" id="installCardHint" data-i18n="in.cardHint"></p>
     <button id="installOpen" class="add" type="button" data-i18n="in.open"></button>
   </section>
   <section class="card">
@@ -200,8 +200,9 @@
 <dialog class="sheet" id="installDialog" aria-labelledby="installTitle">
   <img class="sheet-icon" src="img/apple-touch-icon.png" alt="" width="64" height="64">
   <h2 id="installTitle" data-i18n="in.title" tabindex="-1" autofocus></h2>
-  <p class="hint" data-i18n="in.intro"></p>
+  <p class="hint" id="installIntro" data-i18n="in.intro"></p>
   <button id="installBtn" class="add accent" type="button" data-i18n="in.button" hidden></button>
+  <a id="installStore" class="add accent" href="https://play.google.com/store/apps/details?id=com.tomrivero.glcompare" target="_blank" rel="noopener" data-i18n="gp.open" hidden></a>
   <div id="installManual">
     <ol class="steps" id="installSteps"></ol>
   </div>
@@ -230,23 +231,23 @@
 <script type="importmap">
 {
   "imports": {
-    "./js/alerts-native.js": "./js/alerts-native.js?v=e394ffead5",
-    "./js/alerts.js": "./js/alerts.js?v=e394ffead5",
-    "./js/app.js": "./js/app.js?v=e394ffead5",
-    "./js/calc.js": "./js/calc.js?v=e394ffead5",
-    "./js/checklist-page.js": "./js/checklist-page.js?v=e394ffead5",
-    "./js/checklist.js": "./js/checklist.js?v=e394ffead5",
-    "./js/i18n.js": "./js/i18n.js?v=e394ffead5",
-    "./js/install.js": "./js/install.js?v=e394ffead5",
-    "./js/referee-page.js": "./js/referee-page.js?v=e394ffead5",
-    "./js/review-native.js": "./js/review-native.js?v=e394ffead5",
-    "./js/theme.js": "./js/theme.js?v=e394ffead5",
-    "./js/util.js": "./js/util.js?v=e394ffead5",
-    "./js/warmup-page.js": "./js/warmup-page.js?v=e394ffead5",
-    "./js/warmup.js": "./js/warmup.js?v=e394ffead5"
+    "./js/alerts-native.js": "./js/alerts-native.js?v=d919c10365",
+    "./js/alerts.js": "./js/alerts.js?v=d919c10365",
+    "./js/app.js": "./js/app.js?v=d919c10365",
+    "./js/calc.js": "./js/calc.js?v=d919c10365",
+    "./js/checklist-page.js": "./js/checklist-page.js?v=d919c10365",
+    "./js/checklist.js": "./js/checklist.js?v=d919c10365",
+    "./js/i18n.js": "./js/i18n.js?v=d919c10365",
+    "./js/install.js": "./js/install.js?v=d919c10365",
+    "./js/referee-page.js": "./js/referee-page.js?v=d919c10365",
+    "./js/review-native.js": "./js/review-native.js?v=d919c10365",
+    "./js/theme.js": "./js/theme.js?v=d919c10365",
+    "./js/util.js": "./js/util.js?v=d919c10365",
+    "./js/warmup-page.js": "./js/warmup-page.js?v=d919c10365",
+    "./js/warmup.js": "./js/warmup.js?v=d919c10365"
   }
 }
 </script>
-<script type="module" src="js/app.js?v=e394ffead5"></script>
+<script type="module" src="js/app.js?v=d919c10365"></script>
 </body>
 </html>
