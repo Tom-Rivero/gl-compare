@@ -9,7 +9,7 @@ Politique de confidentialité : `https://tom-rivero.github.io/gl-compare/docs/pr
 
 ## Français (fr-FR)
 
-**Titre** : Meet Day – Force athlétique
+**Titre** : Meet Day – Powerlifting
 
 **Description courte** : Points GL en powerlifting, deadlift pour gagner, alertes d'échauffement, cartons
 
@@ -47,7 +47,7 @@ Meet Day est une application indépendante, non affiliée à l'IPF.
 
 ## English (en-US)
 
-**Title**: Meet Day – Powerlifting Points
+**Title**: Meet Day – Powerlifting
 
 **Short description**: GL points calculator, deadlift needed to win, warm-up alerts and referee cards
 
@@ -85,7 +85,7 @@ Meet Day is an independent app, not affiliated with the IPF.
 
 ## Español (es-ES)
 
-**Título**: Meet Day – Puntos Powerlifting
+**Título**: Meet Day – Powerlifting
 
 **Descripción breve**: Calculadora de puntos GL, peso muerto para ganar, alertas y tarjetas de jueces
 
