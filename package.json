@@ -9,7 +9,8 @@
     "stamp": "node scripts/stamp.js",
     "android": "npm run build && cap sync android && cap open android",
     "release": "npm run build && cap sync android && node scripts/release.js",
-    "icons": "node scripts/icons.js"
+    "icons": "node scripts/icons.js",
+    "screenshots": "node scripts/screenshots.js"
   },
   "dependencies": {
     "@capacitor-community/in-app-review": "^8.0.0",

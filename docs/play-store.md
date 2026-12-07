@@ -11,101 +11,113 @@ Politique de confidentialité : `https://tom-rivero.github.io/gl-compare/docs/pr
 
 **Titre** : Meet Day – Force athlétique
 
-**Description courte** : Compare tes points GL IPF, prépare ton échauffement et révise les cartons.
+**Description courte** : Points GL en powerlifting, deadlift pour gagner, alertes d'échauffement, cartons
 
 **Description complète** :
 
-Meet Day est l'outil de poche du powerlifter en compétition IPF.
+Meet Day est ton compagnon de compétition de powerlifting (force athlétique) : calculateur de points GL, classement en direct, échauffement avec alertes, cartons des arbitres et checklist du sac, dans une appli qui marche hors connexion.
 
-COMPARATEUR DE POINTS GL
+CALCULATEUR DE POINTS GL ET CLASSEMENT
 • Saisis ton poids de corps, ton sous-total squat + bench et ta plage de deadlift, puis ceux de tes concurrents.
-• Vois instantanément le classement selon quatre scénarios (tous au minimum, tous au maximum, le meilleur et le pire cas pour toi).
-• Le tableau t'indique le deadlift exact qu'il te faut pour passer devant chaque concurrent, et celui dont il a besoin pour te passer.
-• Comparaison aux points GL IPF (formule 2020) ou au total dans ta catégorie de poids.
-• Homme / femme, classique ou équipé, kg ou lb, incrément de barre réglable.
+• Vois le classement en direct selon quatre scénarios : tous au minimum, tous au maximum, le meilleur et le pire cas pour toi.
+• Connais le deadlift exact qu'il te faut pour passer devant chaque concurrent, et celui dont il a besoin pour te passer : idéal pour choisir ton dernier essai.
+• Classement aux points GL IPF (formule 2020) ou au total dans ta catégorie de poids.
+• Homme ou femme, classique (raw) ou équipé, kg ou lb, incrément de barre réglable.
 
-ÉCHAUFFEMENT
-• Construis tes séries d'échauffement pour le squat, le bench et le deadlift.
-• Les horaires sont calculés à rebours depuis l'heure de ton premier essai.
+ÉCHAUFFEMENT AVEC ALERTES
+• Construis tes séries d'échauffement pour le squat, le développé couché (bench) et le soulevé de terre (deadlift) : charge, répétitions et repos.
+• Les horaires sont calculés à rebours depuis l'heure de ton premier essai : tu sais quand commencer.
 • Reçois une alerte une minute avant chaque série, même écran éteint.
 
 CARTONS DES ARBITRES
 • La raison de chaque carton rouge, bleu ou jaune, mouvement par mouvement, d'après le règlement technique IPF.
+• Sache ce que regardent les arbitres avant de monter sur le plateau.
 
-CHECKLIST DU SAC
-• Une liste toute prête pour ton sac de compétition : pièce d’identité, singlet, chaussures de squat, ceinture, genouillères, bandes de poignets, magnésie, repas après la pesée, snacks…
-• Coche au fur et à mesure, désactive ce qui ne te sert pas et ajoute tes propres éléments.
+CHECKLIST DU SAC DE COMPÉTITION
+• Une liste toute prête pour le jour J : pièce d'identité, singlet, chaussures de squat, ceinture, genouillères, bandes de poignets, magnésie, repas après la pesée, snacks…
+• Coche au fur et à mesure, masque ce qui ne te sert pas et ajoute tes propres éléments.
 
-Sans compte, sans publicité, sans connexion : tes données restent sur ton téléphone.
-Disponible en français, anglais et espagnol, en thème clair ou sombre.
+PENSÉ POUR LE JOUR DE LA COMPÉTITION
+• Sans compte, sans publicité, sans connexion : tes données restent sur ton téléphone.
+• En français, anglais et espagnol, en thème clair ou sombre.
+
+Pour les athlètes, les coachs et les handlers qui veulent préparer leurs essais et tenir le timing en compétition.
 
 Meet Day est une application indépendante, non affiliée à l'IPF.
 
 ## English (en-US)
 
-**Title**: Meet Day – Powerlifting
+**Title**: Meet Day – Powerlifting Points
 
-**Short description**: Compare IPF GL points, plan your warm-up and learn the referee cards.
+**Short description**: GL points calculator, deadlift needed to win, warm-up alerts and referee cards
 
 **Full description**:
 
-Meet Day is the pocket tool for powerlifters at IPF meets.
+Meet Day is your powerlifting meet companion: GL points calculator, live ranking, warm-up planner with alerts, referee cards and a meet bag checklist, in one app that works offline.
 
-GL POINTS COMPARATOR
+GL POINTS CALCULATOR AND RANKING
 • Enter your body weight, squat + bench subtotal and deadlift range, then your competitors'.
-• See the ranking instantly under four scenarios (everyone at minimum, everyone at maximum, best and worst case for you).
-• The table shows the exact deadlift you need to pass each competitor, and the one they need to pass you.
-• Compare on IPF GL points (2020 formula) or on total within your weight class.
-• Men / women, classic or equipped, kg or lb, adjustable plate increment.
+• See the live ranking under four scenarios: everyone at minimum, everyone at maximum, best case and worst case for you.
+• Know the exact deadlift you need to pass each competitor, and the one they need to pass you: perfect for picking your last attempt.
+• Rank on IPF GL points (2020 formula) or on total within your weight class.
+• Men or women, classic (raw) or equipped, kg or lb, adjustable plate increment.
 
-WARM-UP
-• Build your warm-up sets for squat, bench and deadlift.
-• Times are counted back from your first attempt.
+WARM-UP PLANNER WITH ALERTS
+• Build your warm-up sets for squat, bench press and deadlift: load, reps and rest.
+• Set times are counted back from your first attempt, so you know when to start.
 • Get an alert one minute before each set, even with the screen off.
 
 REFEREE CARDS
 • The reason behind every red, blue and yellow card, lift by lift, based on the IPF Technical Rules.
+• Know what the referees look for before you step on the platform.
 
 MEET BAG CHECKLIST
-• A ready-made list for your meet bag: ID card, singlet, squat shoes, belt, knee sleeves, wrist wraps, chalk, post weigh-in meal, snacks and more.
-• Tick items off as you pack, switch off the ones you don’t need and add your own.
+• A ready-made packing list for meet day: ID card, singlet, squat shoes, belt, knee sleeves, wrist wraps, chalk, post weigh-in meal, snacks and more.
+• Tick items off as you pack, hide what you don't need and add your own.
 
-No account, no ads, no connection needed: your data stays on your phone.
-Available in English, French and Spanish, in light or dark theme.
+BUILT FOR COMPETITION DAY
+• No account, no ads, works offline: your data stays on your phone.
+• English, French and Spanish, light or dark theme.
+
+For lifters, coaches and handlers who want to plan attempts and stay on schedule at the meet.
 
 Meet Day is an independent app, not affiliated with the IPF.
 
 ## Español (es-ES)
 
-**Título**: Meet Day – Powerlifting
+**Título**: Meet Day – Puntos Powerlifting
 
-**Descripción breve**: Compara tus puntos GL IPF, planifica tu calentamiento y repasa las tarjetas.
+**Descripción breve**: Calculadora de puntos GL, peso muerto para ganar, alertas y tarjetas de jueces
 
 **Descripción completa**:
 
-Meet Day es la herramienta de bolsillo del powerlifter en competiciones IPF.
+Meet Day es tu compañero de competición de powerlifting: calculadora de puntos GL, clasificación en directo, calentamiento con alertas, tarjetas de los jueces y checklist de la bolsa, en una app que funciona sin conexión.
 
-COMPARADOR DE PUNTOS GL
+CALCULADORA DE PUNTOS GL Y CLASIFICACIÓN
 • Introduce tu peso corporal, tu subtotal de sentadilla + press banca y tu rango de peso muerto, y luego los de tus rivales.
-• Consulta al instante la clasificación en cuatro escenarios (todos al mínimo, todos al máximo, el mejor y el peor caso para ti).
-• La tabla te indica el peso muerto exacto que necesitas para superar a cada rival, y el que necesita él para superarte.
-• Comparación en puntos GL IPF (fórmula 2020) o en total dentro de tu categoría de peso.
-• Hombre / mujer, clásico o equipado, kg o lb, incremento de discos ajustable.
+• Consulta la clasificación en directo en cuatro escenarios: todos al mínimo, todos al máximo, el mejor y el peor caso para ti.
+• Conoce el peso muerto exacto que necesitas para superar a cada rival, y el que necesita él para superarte: ideal para elegir tu último intento.
+• Clasificación en puntos GL IPF (fórmula 2020) o en total dentro de tu categoría de peso.
+• Hombre o mujer, clásico (raw) o equipado, kg o lb, incremento de discos ajustable.
 
-CALENTAMIENTO
-• Prepara tus series de calentamiento para sentadilla, press banca y peso muerto.
-• Los horarios se calculan hacia atrás desde la hora de tu primer intento.
+CALENTAMIENTO CON ALERTAS
+• Prepara tus series de calentamiento para sentadilla, press banca y peso muerto: carga, repeticiones y descanso.
+• Los horarios se calculan hacia atrás desde la hora de tu primer intento: sabes cuándo empezar.
 • Recibe una alerta un minuto antes de cada serie, incluso con la pantalla apagada.
 
 TARJETAS DE LOS JUECES
 • El motivo de cada tarjeta roja, azul o amarilla, movimiento por movimiento, según el reglamento técnico de la IPF.
+• Sabe lo que miran los jueces antes de subir a la tarima.
 
-CHECKLIST DE LA BOLSA
-• Una lista ya preparada para tu bolsa de competición: documento de identidad, singlet, zapatillas de sentadilla, cinturón, rodilleras, muñequeras, magnesio, comida después del pesaje, snacks…
-• Márcalos a medida que preparas la bolsa, desactiva lo que no necesites y añade tus propios elementos.
+CHECKLIST DE LA BOLSA DE COMPETICIÓN
+• Una lista ya preparada para el día de la competición: documento de identidad, singlet, zapatillas de sentadilla, cinturón, rodilleras, muñequeras, magnesio, comida después del pesaje, snacks…
+• Márcalos a medida que preparas la bolsa, oculta lo que no necesites y añade tus propios elementos.
 
-Sin cuenta, sin anuncios, sin conexión: tus datos se quedan en tu teléfono.
-Disponible en español, francés e inglés, en tema claro u oscuro.
+PENSADO PARA EL DÍA DE LA COMPETICIÓN
+• Sin cuenta, sin anuncios, sin conexión: tus datos se quedan en tu teléfono.
+• En español, francés e inglés, en tema claro u oscuro.
+
+Para atletas, entrenadores y handlers que quieren preparar sus intentos y cumplir los horarios en competición.
 
 Meet Day es una aplicación independiente, no afiliada a la IPF.
 
@@ -126,4 +138,4 @@ Meet Day es una aplicación independiente, no afiliada a la IPF.
 - Icône 512 × 512 : `assets/store/icon-512.png`.
 - Image de présentation 1024 × 500 : `assets/store/feature-graphic.png`.
 - Ces deux fichiers, les icônes Android et le logo de l'appli se régénèrent avec `npm run icons` depuis `assets/logo.webp` (et `assets/logo-sans-texte.png` pour l'image de présentation).
-- Captures d'écran de téléphone (1080 × 1920) : `assets/store/screenshots/en/` pour la fiche principale, `fr/` et `es/` pour les traductions (7 par langue, 8 au maximum par fiche). L'image de présentation n'a pas de texte : la même sert pour les trois langues.
+- Captures d'écran de téléphone (1080 × 1920) : `assets/store/screenshots/en/` pour la fiche principale, `fr/` et `es/` pour les traductions (7 par langue, 8 au maximum par fiche). Ce sont les captures brutes de `assets/store/screenshots/raw/<langue>/` réduites sous une légende ; textes des légendes dans `scripts/screenshots.js`, régénération avec `npm run screenshots`. L'image de présentation n'a pas de texte : la même sert pour les trois langues.
