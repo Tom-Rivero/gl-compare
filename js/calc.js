@@ -3,14 +3,27 @@
 // Les charges sont exprimées dans l'unité choisie (kg ou lb) et converties en kg pour le GL.
 
 // IPF GL points (2020) : GL = Total × 100 / (A − B·e^(−C·PdC)), en kg
+// Épreuve : "sbd" = 3 mouvements (total), "bench" = bench only (le total est la barre de bench)
 export const GL_COEFS = {
-  M: {
-    classic:  { A: 1199.72839, B: 1025.18162, C: 0.00921 },
-    equipped: { A: 1236.25115, B: 1449.21864, C: 0.01644 },
+  sbd: {
+    M: {
+      classic:  { A: 1199.72839, B: 1025.18162, C: 0.00921 },
+      equipped: { A: 1236.25115, B: 1449.21864, C: 0.01644 },
+    },
+    F: {
+      classic:  { A: 610.32796, B: 1045.59282, C: 0.03048 },
+      equipped: { A: 758.63878, B: 949.31382, C: 0.02435 },
+    },
   },
-  F: {
-    classic:  { A: 610.32796, B: 1045.59282, C: 0.03048 },
-    equipped: { A: 758.63878, B: 949.31382, C: 0.02435 },
+  bench: {
+    M: {
+      classic:  { A: 320.98041, B: 281.40258, C: 0.01008 },
+      equipped: { A: 381.22073, B: 733.79378, C: 0.02398 },
+    },
+    F: {
+      classic:  { A: 142.40398, B: 442.52671, C: 0.04724 },
+      equipped: { A: 221.82209, B: 357.00377, C: 0.02937 },
+    },
   },
 };
 
@@ -30,8 +43,8 @@ const MAX_ROWS = 200;
 export const toKg = (v, unit) => unit === "lb" ? v * LB_IN_KG : v;
 export const fromKg = (v, unit) => unit === "lb" ? v / LB_IN_KG : v;
 
-export function glPoints(totalKg, bwKg, sex, equipment) {
-  const k = GL_COEFS[sex][equipment];
+export function glPoints(totalKg, bwKg, sex, equipment, event = "sbd") {
+  const k = (GL_COEFS[event] || GL_COEFS.sbd)[sex][equipment];
   const d = k.A - k.B * Math.exp(-k.C * bwKg);
   return d > 0 ? totalKg * 100 / d : NaN;
 }
@@ -44,9 +57,9 @@ export function weightClass(bwKg, sex) {
   return { label: `${limits[limits.length - 1]}+`, index: limits.length };
 }
 
-// Résultat d'un athlète pour un total donné. s = réglages { sex, equipment, unit, step, mode }
+// Résultat d'un athlète pour un total donné. s = réglages { sex, equipment, event, unit, step, mode }
 export function result(total, bw, s) {
-  return { total, bw, gl: glPoints(toKg(total, s.unit), toKg(bw, s.unit), s.sex, s.equipment) };
+  return { total, bw, gl: glPoints(toKg(total, s.unit), toKg(bw, s.unit), s.sex, s.equipment, s.event) };
 }
 
 // a est-il classé devant b ? Mode GL : points strictement supérieurs.

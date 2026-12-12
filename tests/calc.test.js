@@ -12,6 +12,30 @@ test("points GL : valeurs de référence des 4 formules", () => {
   close(glPoints(600, 72, "F", "equipped"), 100.98);
 });
 
+test("points GL bench only : valeurs de référence des 4 formules", () => {
+  close(glPoints(200, 93, "M", "classic", "bench"), 94.89);
+  close(glPoints(300, 105, "M", "equipped", "bench"), 93.15);
+  close(glPoints(110, 63, "F", "classic", "bench"), 91.79);
+  close(glPoints(150, 72, "F", "equipped", "bench"), 83.92);
+});
+
+test("l'épreuve choisie change la formule, 3 mouvements par défaut", () => {
+  close(result(800, 93, settings()).gl, 104.66);
+  close(result(800, 93, settings({ event: "sbd" })).gl, 104.66);
+  close(result(200, 93, settings({ event: "bench" })).gl, 94.89);
+});
+
+for (const mode of ["gl", "total"]) {
+  test(`bench only : barre de bench pour passer devant (${mode})`, () => {
+    const s = settings({ mode, event: "bench" });
+    const target = result(180, 83, s);
+    const opp = { st: 0, bw: 82 };
+    const bp = deadliftToBeat(target, opp, s);
+    assert.ok(isAhead(result(bp, opp.bw, s), target, mode), "passe devant");
+    assert.ok(!isAhead(result(bp - s.step, opp.bw, s), target, mode), "une barre de moins ne suffit pas");
+  });
+}
+
 test("catégories de poids IPF, bornes incluses", () => {
   assert.equal(weightClass(83, "M").label, "-83");
   assert.equal(weightClass(83.01, "M").label, "-93");

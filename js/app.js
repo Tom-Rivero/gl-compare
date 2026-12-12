@@ -23,7 +23,7 @@ const TABS = { "": "home", "#echauffement": "warmupPage", "#arbitrage": "referee
 const PAGES = { ...TABS, "#parametres": "settingsPage" };
 
 const defaultState = () => ({
-  settings: { sex: "M", equipment: "classic", unit: "kg", step: 2.5, mode: "gl", scenario: "min", lang: "auto", theme: "auto" },
+  settings: { sex: "M", equipment: "classic", event: "sbd", unit: "kg", step: 2.5, mode: "gl", scenario: "min", lang: "auto", theme: "auto" },
   profiles: [0, 1, 2].map(color => ({ name: "", bw: "", st: "", lo: "240", hi: "270", color })),
   warmup: defaultWarmup(),
   checklist: defaultChecklist(),
@@ -45,6 +45,13 @@ const clsLabel = cls => `${cls.label.replace("-", "−")} kg`;
 // Nom affiché quand le champ est vide (suit la langue choisie)
 const defaultName = i => i ? t("competitor", { n: i }) : t("me");
 const colorVars = color => `--c:var(--c${color});--c-soft:var(--c${color}-soft)`;
+// Bench only : pas de sous-total, la plage porte sur la barre de bench ; tk() choisit le texte adapté
+const isBench = () => state.settings.event === "bench";
+const tk = (key, params) => {
+  const bench = isBench() && t(key + ".bench", params);
+  return bench && bench !== key + ".bench" ? bench : t(key, params); // sans variante bench : texte commun
+};
+const fields = () => isBench() ? FIELDS.filter(f => f !== "st") : FIELDS;
 // Initiale affichée dans la pastille de l'athlète (numéro du concurrent si le nom est vide)
 const initial = (name, i) => name.trim() ? name.trim()[0].toUpperCase() : i ? String(i) : t("me")[0];
 
@@ -52,7 +59,7 @@ const initial = (name, i) => name.trim() ? name.trim()[0].toUpperCase() : i ? St
 // Renvoie null si le profil est incomplet
 function parse(p, i) {
   const s = state.settings;
-  const bw = num(p.bw), st = num(p.st), lo = num(p.lo), hi = num(p.hi);
+  const bw = num(p.bw), st = isBench() ? 0 : num(p.st), lo = num(p.lo), hi = num(p.hi);
   if (!(bw > 0) || !(st >= 0) || !Number.isFinite(lo) || !Number.isFinite(hi)) return null;
   return {
     i,
@@ -72,7 +79,9 @@ const comparable = (a, b) => state.settings.mode === "gl" || a.cls.label === b.c
 // --- Rendu ---
 function renderSettings() {
   const s = state.settings;
-  ["sex", "equipment", "unit", "mode", "scenario", "lang", "theme"].forEach(id => $(id).value = s[id]);
+  ["sex", "equipment", "event", "unit", "mode", "scenario", "lang", "theme"].forEach(id => $(id).value = s[id]);
+  $("scenario").querySelectorAll("option").forEach(o => o.textContent = tk("scenario." + o.value));
+  $("scenario").setAttribute("aria-label", tk("scenario.aria"));
   $("step").innerHTML = INCREMENTS[s.unit].map(v => `<option value="${v}">${nf(v)} ${s.unit}</option>`).join("");
   $("step").value = s.step;
 }
@@ -89,8 +98,8 @@ function renderProfiles() {
         </div>
         ${i ? `<button class="remove" type="button" data-remove aria-label="${esc(t("remove.aria", { name: p.name.trim() || defaultName(i) }))}">×</button>` : ""}
       </div>
-      <div class="fields">
-        ${FIELDS.map(f => `<label>${t("f." + f)} (${u})
+      <div class="fields${isBench() ? " three" : ""}">
+        ${fields().map(f => `<label>${tk("f." + f)} (${u})
           <input data-f="${f}" type="number" inputmode="decimal" step="any" min="0" value="${esc(p[f])}">
         </label>`).join("")}
       </div>
@@ -99,7 +108,7 @@ function renderProfiles() {
 
 function renderSummary() {
   const text = id => $(id).selectedOptions[0].textContent;
-  $("summaryLine").innerHTML = [text("sex"), text("equipment"), t("summary.step", { v: text("step") }), text("mode")]
+  $("summaryLine").innerHTML = [text("sex"), text("equipment"), text("event"), t("summary.step", { v: text("step") }), text("mode")]
     .map(s => `<span class="chip">${esc(s)}</span>`).join("");
 }
 
@@ -117,7 +126,7 @@ function renderResults() {
 }
 
 function renderHint() {
-  $("hint").innerHTML = `${t("hint." + state.settings.mode)} ${t("hint.common", {
+  $("hint").innerHTML = `${t("hint." + state.settings.mode)} ${tk("hint.common", {
     dotOpp: `<span class="dot" style="--c:var(--muted)"></span>`,
     dotMe: `<span class="dot" style="--c:var(--c${state.profiles[0].color})"></span>`,
   })}`;
@@ -134,13 +143,13 @@ function cell(p, opps, dl) {
     if (n > o.hi) style = `background:var(--c${p.color}-soft);color:var(--c${p.color})`;
     else if (n <= o.lo) style = `background:var(--c${o.color}-soft);color:var(--c${o.color})`;
     if (style) cls += " decided";
-    return `<span class="${cls}" style="${style}" title="${esc(t("need.title", { name: o.name, v: fmtW(n), u: s.unit }))}"><span class="dot" style="${colorVars(o.color)}"></span>≥ ${fmtW(n)}</span>`;
+    return `<span class="${cls}" style="${style}" title="${esc(tk("need.title", { name: o.name, v: fmtW(n), u: s.unit }))}"><span class="dot" style="${colorVars(o.color)}"></span>≥ ${fmtW(n)}</span>`;
   }).join("");
   const [main, sub] = s.mode === "gl"
     ? [fmtGl(r.gl), t("total", { v: fmtW(r.total) })]
     : [fmtW(r.total), `${fmtGl(r.gl)} GL`];
   return `<td style="${colorVars(p.color)}">
-    <div class="dl">DL ${fmtW(dl)}</div>
+    <div class="dl">${tk("lift.short")} ${fmtW(dl)}</div>
     <div class="main">${main}</div>
     <div class="sub">${sub}</div>
     <div class="needs">${needs}</div>
@@ -152,7 +161,7 @@ function renderTable(ps) {
   $("table").style.minWidth = `${Math.max(1, ps.length) * 108}px`;
   $("head").innerHTML = ps.map(p => `<th style="${colorVars(p.color)}">${esc(p.name)}${s.mode === "total" ? `<small>${clsLabel(p.cls)}</small>` : ""}</th>`).join("");
   if (!ps.length) {
-    $("rows").innerHTML = `<tr><td class="empty">${t("empty")}</td></tr>`;
+    $("rows").innerHTML = `<tr><td class="empty">${tk("empty")}</td></tr>`;
     return;
   }
   const me = ps[0].i === 0 ? ps[0] : null;
@@ -189,7 +198,7 @@ function renderRanking(ps) {
       return `<li class="${r.i === 0 ? "me" : ""}" style="${colorVars(r.color)}">
         <span class="place">${String(r.place).padStart(2, "0")}</span>
         <span class="avatar" aria-hidden="true">${esc(initial(state.profiles[r.i].name, r.i))}</span>
-        <span class="rtext"><span class="rname">${esc(r.name)}</span><small>DL ${fmtW(r.dl)} · ${sub}</small></span>
+        <span class="rtext"><span class="rname">${esc(r.name)}</span><small>${tk("lift.short")} ${fmtW(r.dl)} · ${sub}</small></span>
         <span class="rval">${main}</span>
       </li>`;
     }).join("")}</ol>`).join("");
@@ -271,6 +280,13 @@ function load() {
   renderResults();
   save();
 }));
+$("event").addEventListener("change", e => {
+  state.settings.event = e.target.value;
+  renderSettings();
+  renderProfiles();
+  renderResults();
+  save();
+});
 $("step").addEventListener("change", e => {
   state.settings.step = parseFloat(e.target.value);
   renderResults();
