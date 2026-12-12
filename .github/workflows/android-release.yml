@@ -1,0 +1,103 @@
+# Publication de l'appli Android depuis GitHub (donc depuis le téléphone) : construit l'AAB signé,
+# le garde en artefact téléchargeable et, si le compte de service Play est configuré, l'envoie sur la Play Console.
+# Lancement : onglet Actions → « Publication Android » → Run workflow, ou push d'un tag android-v* (ex. android-v8).
+# Réglages (secrets et variable du dépôt) : voir docs/publication-android.md
+name: Publication Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Piste Play Console (alpha = test fermé, internal = test interne, production)"
+        required: false
+        default: ""
+  push:
+    tags: ["android-v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TRACK: ${{ inputs.track || vars.PLAY_TRACK || 'alpha' }}
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dépendances et tests
+        run: |
+          npm ci
+          npm test
+
+      - name: Appli web → projet Android
+        run: |
+          npm run build
+          npx cap sync android
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Clé de signature
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ "$HAS_KEYSTORE" != "true" ]; then
+            echo "::error::Secret ANDROID_KEYSTORE_BASE64 manquant : voir docs/publication-android.md"
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.jks
+          {
+            echo "storeFile=release.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=${KEY_ALIAS:-glcompare}"
+            echo "keyPassword=${KEY_PASSWORD:-$STORE_PASSWORD}"
+          } > android/keystore.properties
+
+      - name: AAB signé
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+          echo "versionCode : $(grep -oP 'versionCode \K\d+' app/build.gradle)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meet-day-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
+
+      - name: Envoi sur la Play Console (piste ${{ env.TRACK }})
+        if: env.HAS_PLAY == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.tomrivero.glcompare
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          track: ${{ env.TRACK }}
+          status: completed
+
+      - name: Sans compte de service Play
+        if: env.HAS_PLAY != 'true'
+        run: echo "::notice::AAB prêt dans les artefacts (meet-day-aab) ; à importer à la main dans la Play Console."
+
+      - name: Nettoyage de la clé
+        if: always()
+        run: rm -f android/app/release.jks android/keystore.properties
